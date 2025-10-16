@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API RESTful - Documentação</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 API RESTful - Sistema de Tarefas</h1>
+            <p class="subtitle">API completa com operações CRUD conectada ao Airtable</p>
+        </header>
+
+        <section class="api-info">
+            <h2>📋 Modelagem de Dados</h2>
+            <div class="card">
+                <h3>Entidade: Tarefa</h3>
+                <table class="data-model">
+                    <thead>
+                        <tr>
+                            <th>Campo</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Obrigatório</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Nome</code></td>
+                            <td>String</td>
+                            <td>Nome da tarefa</td>
+                            <td>✅ Sim</td>
+                        </tr>
+                        <tr>
+                            <td><code>Descricao</code></td>
+                            <td>String</td>
+                            <td>Descrição detalhada</td>
+                            <td>✅ Sim</td>
+                        </tr>
+                        <tr>
+                            <td><code>Status</code></td>
+                            <td>String</td>
+                            <td>Status da tarefa</td>
+                            <td>✅ Sim</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="endpoints">
+            <h2>🔌 Endpoints da API</h2>
+            
+            <div class="endpoint">
+                <div class="method post">POST</div>
+                <div class="endpoint-info">
+                    <h3>/tarefas</h3>
+                    <p>Criar uma nova tarefa</p>
+                    <div class="code-block">
+                        <strong>Body (JSON):</strong>
+                        <pre>{
+  "Nome": "Implementar API",
+  "Descricao": "Criar endpoints RESTful",
+  "Status": "Em Andamento"
+}</pre>
+                    </div>
+                    <div class="code-block">
+                        <strong>Resposta (201 Created):</strong>
+                        <pre>{
+  "message": "Tarefa criada com sucesso!",
+  "id": "recXXXXXXXXXX",
+  "fields": {
+    "Nome": "Implementar API",
+    "Descricao": "Criar endpoints RESTful",
+    "Status": "Em Andamento"
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="method get">GET</div>
+                <div class="endpoint-info">
+                    <h3>/tarefas</h3>
+                    <p>Listar todas as tarefas</p>
+                    <div class="code-block">
+                        <strong>Resposta (200 OK):</strong>
+                        <pre>[
+  {
+    "id": "recXXXXXXXXXX",
+    "Nome": "Implementar API",
+    "Descricao": "Criar endpoints RESTful",
+    "Status": "Em Andamento"
+  }
+]</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="method get">GET</div>
+                <div class="endpoint-info">
+                    <h3>/tarefas/:id</h3>
+                    <p>Buscar uma tarefa por ID</p>
+                    <div class="code-block">
+                        <strong>Exemplo:</strong> <code>GET /tarefas/recXXXXXXXXXX</code>
+                    </div>
+                    <div class="code-block">
+                        <strong>Resposta (200 OK):</strong>
+                        <pre>{
+  "id": "recXXXXXXXXXX",
+  "Nome": "Implementar API",
+  "Descricao": "Criar endpoints RESTful",
+  "Status": "Em Andamento"
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="method put">PUT</div>
+                <div class="endpoint-info">
+                    <h3>/tarefas/:id</h3>
+                    <p>Atualizar completamente uma tarefa</p>
+                    <div class="code-block">
+                        <strong>Body (JSON) - Todos os campos obrigatórios:</strong>
+                        <pre>{
+  "Nome": "API Finalizada",
+  "Descricao": "Endpoints RESTful completos",
+  "Status": "Concluído"
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <div class="method delete">DELETE</div>
+                <div class="endpoint-info">
+                    <h3>/tarefas/:id</h3>
+                    <p>Deletar uma tarefa</p>
+                    <div class="code-block">
+                        <strong>Exemplo:</strong> <code>DELETE /tarefas/recXXXXXXXXXX</code>
+                    </div>
+                    <div class="code-block">
+                        <strong>Resposta:</strong> <code>204 No Content</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint bonus">
+                <div class="method patch">PATCH</div>
+                <div class="endpoint-info">
+                    <h3>/tarefas/:id</h3>
+                    <p>🎯 BÔNUS: Atualizar parcialmente uma tarefa</p>
+                    <div class="code-block">
+                        <strong>Body (JSON) - Campos opcionais:</strong>
+                        <pre>{
+  "Status": "Concluído"
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="postman-section">
+            <h2>🧪 Testando com Postman</h2>
+            <div class="card">
+                <ol class="postman-steps">
+                    <li>Abra o <strong>Postman</strong></li>
+                    <li>Configure a URL base: <code id="apiUrl">https://seu-projeto.replit.dev</code></li>
+                    <li>Selecione o método HTTP apropriado (GET, POST, PUT, DELETE, PATCH)</li>
+                    <li>Para POST/PUT/PATCH: adicione o JSON no <strong>Body → raw → JSON</strong></li>
+                    <li>Clique em <strong>Send</strong> para testar</li>
+                    <li>Verifique a resposta e o código de status HTTP</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="http-codes">
+            <h2>📊 Códigos HTTP</h2>
+            <div class="card">
+                <table class="status-table">
+                    <tr>
+                        <td><span class="status-code success">200</span></td>
+                        <td>OK - Requisição bem-sucedida</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code success">201</span></td>
+                        <td>Created - Recurso criado com sucesso</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code success">204</span></td>
+                        <td>No Content - Deletado com sucesso</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code error">400</span></td>
+                        <td>Bad Request - Dados inválidos</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code error">404</span></td>
+                        <td>Not Found - Recurso não encontrado</td>
+                    </tr>
+                    <tr>
+                        <td><span class="status-code error">500</span></td>
+                        <td>Internal Server Error - Erro no servidor</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="test-section">
+            <h2>✅ Teste Rápido da API</h2>
+            <div class="card">
+                <p>Use o formulário abaixo para testar o endpoint <strong>POST /tarefas</strong>:</p>
+                <form id="testForm">
+                    <input type="text" id="nome" placeholder="Nome da tarefa" required>
+                    <textarea id="descricao" placeholder="Descrição" required></textarea>
+                    <select id="status" required>
+                        <option value="">Selecione o status</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Em Andamento">Em Andamento</option>
+                        <option value="Concluído">Concluído</option>
+                    </select>
+                    <button type="submit">Criar Tarefa (POST)</button>
+                </form>
+                <div id="result"></div>
+                
+                <button id="listBtn" class="secondary-btn">Listar Tarefas (GET)</button>
+                <div id="list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
